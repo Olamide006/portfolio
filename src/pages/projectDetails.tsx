@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { ArrowLeft, Github, ExternalLink, CheckCircle } from 'lucide-react'
 import { projectsData } from '../data/projectData'
 import Navbar from '../components/navbar'
 import Footer from '../components/footer'
+import { useEffect } from 'react'
 
 function ProjectDetail() {
   const { projectId } = useParams<{ projectId: string }>()
