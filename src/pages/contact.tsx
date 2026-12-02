@@ -97,7 +97,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             {/* Social Links */}
             <div className="flex gap-6 mt-8">
                 <a
-                href="https://github.com/yourusername"
+                href="https://github.com/Olamide006"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-slate-800 p-4 rounded-full hover:bg-blue-600 transition transform hover:scale-110"
