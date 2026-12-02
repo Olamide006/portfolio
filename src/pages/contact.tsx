@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Github, Linkedin, Send, MapPin, Phone } from 'lucide-react'
+import { Mail, Github, Linkedin, Send, Phone } from 'lucide-react'
 
 function Contact() {
   const [formData, setFormData] = useState({
