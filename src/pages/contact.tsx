@@ -106,7 +106,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 <Github size={24} className="text-white" />
               </a>
                 <a
-                href="https://linkedin.com/in/yourusername"
+                href="https://www.linkedin.com/in/olamide-babatunde-3207ab245/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-slate-800 p-4 rounded-full hover:bg-blue-600 transition transform hover:scale-110"
