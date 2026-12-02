@@ -7,15 +7,35 @@ function Contact() {
     email: '',
     message: '',
   })
+const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault()
+  // 1. set status to 'sending'
+  setStatus("sending")
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission here
-    console.log('Form submitted:', formData)
-    // Reset form
-    setFormData({ name: '', email: '', message: '' })
-    alert('Message sent! (This is a demo)')
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          ...formData
+     
+      }),
+    })
+    const data = await response.json()
+
+    if (data.success) {
+     setStatus("success")
+     setFormData({ name: '', email: '', message: '' })
+    } else {
+      setStatus("error")
+    }
+  } catch {
+   setStatus("error")
   }
+}
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -167,9 +187,11 @@ function Contact() {
               <button
                 type="submit"
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition flex items-center justify-center shadow-lg hover:shadow-blue-500/50"
+                disabled= { status ==='sending' }
+
               >
-                <Send size={20} className="mr-2" />
-                Send Message
+                <Send size={20} className="mr-2" disabled:opacity-60/>
+              {status === 'sending' ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>
