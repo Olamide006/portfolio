@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { User, Code2, Rocket, Heart } from 'lucide-react'
 
 function About() {

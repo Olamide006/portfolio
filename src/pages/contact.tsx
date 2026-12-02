@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Mail, Github, Linkedin, Send, MapPin, Phone } from 'lucide-react'
 
 function Contact() {
